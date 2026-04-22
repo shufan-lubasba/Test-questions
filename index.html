@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如果你变成猫，在别人眼里你会是什么猫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #fdf6f9;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .header h1 {
+            color: #e27a9c;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .option {
+            display: block;
+            background: #f8f1f5;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #f1e1ec;
+        }
+
+        .option.selected {
+            background: #e27a9c;
+            color: white;
+            border-color: #d1668a;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: #e27a9c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 40px 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #d1668a;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .result-content h2 {
+            color: #e27a9c;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .result-desc {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #444;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: #78c4d7;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .cat-emoji {
+            font-size: 50px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🐱 如果你变成猫，在别人眼里你会是什么猫</h1>
+        <p>来这里的都是小鲁的朋友，欢迎测试，这里一共20道题，凭第一感觉选择，测出你的专属猫咪人格～</p>
+    </div>
+
+    <div id="test-container">
+        <div class="question-card" data-question="1">
+            <div class="question-title">1. 朋友约你出门，你的第一反应是？</div>
+            <div class="option" data-answer="A">A：超级开心，立刻准备出门</div>
+            <div class="option" data-answer="B">B：有点懒，但还是会赴约</div>
+            <div class="option" data-answer="C">C：看心情，想去就去</div>
+            <div class="option" data-answer="D">D：不太想动，更喜欢宅着</div>
+        </div>
+
+        <div class="question-card" data-question="2">
+            <div class="question-title">2. 你生气的时候会？</div>
+            <div class="option" data-answer="A">A：直接说出来，不藏着</div>
+            <div class="option" data-answer="B">B：自己冷静一会儿就好</div>
+            <div class="option" data-answer="C">C：表面淡定，内心吐槽</div>
+            <div class="option" data-answer="D">D：默默难过，不想让人发现</div>
+        </div>
+
+        <div class="question-card" data-question="3">
+            <div class="question-title">3. 你更喜欢哪种相处方式？</div>
+            <div class="option" data-answer="A">A：时刻黏在一起，分享所有</div>
+            <div class="option" data-answer="B">B：互相陪伴，但也有自己空间</div>
+            <div class="option" data-answer="C">C：保持距离，神秘一点</div>
+            <div class="option" data-answer="D">D：安静陪伴，不用多说</div>
+        </div>
+
+        <div class="question-card" data-question="4">
+            <div class="question-title">4. 别人求助你，你通常会？</div>
+            <div class="option" data-answer="A">A：马上帮忙，非常热心</div>
+            <div class="option" data-answer="B">B：看情况，能帮就帮</div>
+            <div class="option" data-answer="C">C：先考虑自己，再决定</div>
+            <div class="option" data-answer="D">D：不太会拒绝，容易心软</div>
+        </div>
+
+        <div class="question-card" data-question="5">
+            <div class="question-title">5. 面对新环境，你会？</div>
+            <div class="option" data-answer="A">A：很快适应，主动交朋友</div>
+            <div class="option" data-answer="B">B：慢慢观察，再融入</div>
+            <div class="option" data-answer="C">C：淡定自若，谁也不怕</div>
+            <div class="option" data-answer="D">D：有点紧张，想躲起来</div>
+        </div>
+
+        <div class="question-card" data-question="6">
+            <div class="question-title">6. 你觉得自己最大的优点是？</div>
+            <div class="option" data-answer="A">A：温柔贴心，让人舒服</div>
+            <div class="option" data-answer="B">B：独立清醒，不依赖人</div>
+            <div class="option" data-answer="C">C：自信大方，气场强</div>
+            <div class="option" data-answer="D">D：安静细腻，很体贴</div>
+        </div>
+
+        <div class="question-card" data-question="7">
+            <div class="question-title">7. 周末你最想怎么过？</div>
+            <div class="option" data-answer="A">A：和喜欢的人腻在一起</div>
+            <div class="option" data-answer="B">B：自己宅家，自由自在</div>
+            <div class="option" data-answer="C">C：出门逛街，享受关注</div>
+            <div class="option" data-answer="D">D：安静发呆，放空自己</div>
+        </div>
+
+        <div class="question-card" data-question="8">
+            <div class="question-title">8. 被人误解时，你会？</div>
+            <div class="option" data-answer="A">A：立刻解释，不想被误会</div>
+            <div class="option" data-answer="B">B：懒得解释，懂我的自然懂</div>
+            <div class="option" data-answer="C">C：无所谓，我不在乎</div>
+            <div class="option" data-answer="D">D：心里难受，偷偷委屈</div>
+        </div>
+
+        <div class="question-card" data-question="9">
+            <div class="question-title">9. 你做事的风格更像？</div>
+            <div class="option" data-answer="A">A：跟着感觉走，温柔随性</div>
+            <div class="option" data-answer="B">B：有自己节奏，不被打扰</div>
+            <div class="option" data-answer="C">C：果断干脆，气场全开</div>
+            <div class="option" data-answer="D">D：小心翼翼，考虑很多</div>
+        </div>
+
+        <div class="question-card" data-question="10">
+            <div class="question-title">10. 你对美食的态度是？</div>
+            <div class="option" data-answer="A">A：好吃就行，超容易满足</div>
+            <div class="option" data-answer="B">B：爱吃，但不会暴饮暴食</div>
+            <div class="option" data-answer="C">C：只吃自己喜欢的，很挑剔</div>
+            <div class="option" data-answer="D">D：别人给什么就吃什么</div>
+        </div>
+
+        <div class="question-card" data-question="11">
+            <div class="question-title">11. 你在群体中是？</div>
+            <div class="option" data-answer="A">A：贴心小天使，照顾大家</div>
+            <div class="option" data-answer="B">B：低调存在，不爱抢风头</div>
+            <div class="option" data-answer="C">C：自带气场，很显眼</div>
+            <div class="option" data-answer="D">D：安静敏感，容易被忽略</div>
+        </div>
+
+        <div class="question-card" data-question="12">
+            <div class="question-title">12. 你难过时希望别人？</div>
+            <div class="option" data-answer="A">A：一直陪着我，安慰我</div>
+            <div class="option" data-answer="B">B：别管我，让我自己待着</div>
+            <div class="option" data-answer="C">C：带我出去玩，转移情绪</div>
+            <div class="option" data-answer="D">D：轻轻安慰，不要太吵</div>
+        </div>
+
+        <div class="question-card" data-question="13">
+            <div class="question-title">13. 你对“依赖别人”的看法是？</div>
+            <div class="option" data-answer="A">A：很正常，我喜欢依赖</div>
+            <div class="option" data-answer="B">B：最好不要，我更靠自己</div>
+            <div class="option" data-answer="C">C：我才不需要依赖别人</div>
+            <div class="option" data-answer="D">D：想依赖，但不敢</div>
+        </div>
+
+        <div class="question-card" data-question="14">
+            <div class="question-title">14. 别人对你的评价最可能是？</div>
+            <div class="option" data-answer="A">A：超级温柔，超好相处</div>
+            <div class="option" data-answer="B">B：很酷很独立，有个性</div>
+            <div class="option" data-answer="C">C：自信又神秘，很迷人</div>
+            <div class="option" data-answer="D">D：心思细，很容易受伤</div>
+        </div>
+
+        <div class="question-card" data-question="15">
+            <div class="question-title">15. 你喜欢的猫咪类型是？</div>
+            <div class="option" data-answer="A">A：软软糯糯，爱撒娇</div>
+            <div class="option" data-answer="B">B：野性独立，自由自在</div>
+            <div class="option" data-answer="C">C：高冷神秘，颜值高</div>
+            <div class="option" data-answer="D">D：安静乖巧，不吵闹</div>
+        </div>
+
+        <div class="question-card" data-question="16">
+            <div class="question-title">16. 遇到喜欢的人，你会？</div>
+            <div class="option" data-answer="A">A：主动靠近，超级黏人</div>
+            <div class="option" data-answer="B">B：保持距离，默默观察</div>
+            <div class="option" data-answer="C">C：自信吸引，不主动</div>
+            <div class="option" data-answer="D">D：害羞不敢说，偷偷喜欢</div>
+        </div>
+
+        <div class="question-card" data-question="17">
+            <div class="question-title">17. 你处理压力的方式是？</div>
+            <div class="option" data-answer="A">A：找人倾诉，求安慰</div>
+            <div class="option" data-answer="B">B：自己消化，不麻烦人</div>
+            <div class="option" data-answer="C">C：无视压力，我最棒</div>
+            <div class="option" data-answer="D">D：默默扛着，容易焦虑</div>
+        </div>
+
+        <div class="question-card" data-question="18">
+            <div class="question-title">18. 你在感情里是？</div>
+            <div class="option" data-answer="A">A：全心全意付出型</div>
+            <div class="option" data-answer="B">B：平等相处，不卑不亢</div>
+            <div class="option" data-answer="C">C：占据主导，很有底气</div>
+            <div class="option" data-answer="D">D：敏感缺安全感，易多想</div>
+        </div>
+
+        <div class="question-card" data-question="19">
+            <div class="question-title">19. 你平时说话风格是？</div>
+            <div class="option" data-answer="A">A：软软的，很可爱</div>
+            <div class="option" data-answer="B">B：简洁直接，不爱废话</div>
+            <div class="option" data-answer="C">C：酷酷的，有点拽</div>
+            <div class="option" data-answer="D">D：轻声细语，很温柔</div>
+        </div>
+
+        <div class="question-card" data-question="20">
+            <div class="question-title">20. 如果用一个词形容自己，你选？</div>
+            <div class="option" data-answer="A">A：粘人精</div>
+            <div class="option" data-answer="B">B：独立鬼</div>
+            <div class="option" data-answer="C">C：酷盖</div>
+            <div class="option" data-answer="D">D：小哭包</div>
+        </div>
+
+        <button class="submit-btn" id="submit-btn">🐾 查看我的猫咪人格</button>
+    </div>
+
+    <div class="result-modal" id="result-modal">
+        <div class="result-content">
+            <div class="cat-emoji" id="cat-emoji">🐱</div>
+            <h2 id="result-title">你的猫咪人格</h2>
+            <div class="result-desc" id="result-desc"></div>
+            <button class="restart-btn" id="restart-btn">重新测试 🐾</button>
+        </div>
+    </div>
+
+    <script>
+        const options = document.querySelectorAll('.option');
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                const parent = option.parentElement;
+                parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            const selected = document.querySelectorAll('.option.selected');
+            if (selected.length < 20) {
+                alert('请完成所有20道题哦～');
+                return;
+            }
+
+            let count = { A: 0, B: 0, C: 0, D: 0 };
+            selected.forEach(item => {
+                let ans = item.dataset.answer;
+                count[ans]++;
+            });
+
+            let max = Math.max(count.A, count.B, count.C, count.D);
+            let type;
+
+            if (count.A === max) type = '布偶猫';
+            else if (count.B === max) type = '狸花猫';
+            else if (count.C === max) type = '黑猫';
+            else type = '白猫';
+
+            if (count.D >= 8) type = '三花猫';
+            if (count.A >= 10) type = '橘猫';
+            if (count.B >= 10) type = '奶牛猫';
+
+            const results = {
+                '布偶猫': {
+                    emoji: '😻',
+                    desc: '✨ 你是【布偶猫】——粘人小宝贝\n\n在别人眼里，你软乎乎、超温柔，走到哪都想黏着喜欢的人～\n你没有什么坏心思，只想被抱抱、被疼爱，和你在一起超级治愈，谁都忍不住想宠你！'
+                },
+                '狸花猫': {
+                    emoji: '🐈',
+                    desc: '✨ 你是【狸花猫】——独立小霸王\n\n你清醒又独立，不爱依赖别人，有自己的小世界～\n在别人眼里你很酷、很有主见，不粘人、不矫情，活得潇洒自在，安全感都是自己给的！'
+                },
+                '黑猫': {
+                    emoji: '🖤',
+                    desc: '✨ 你是【黑猫】——自信神秘派\n\n你自带气场，自信又迷人，从不讨好任何人～\n在别人眼里你神秘又高冷，看起来不好接近，但越了解越觉得你超有魅力，是人群中最特别的存在！'
+                },
+                '白猫': {
+                    emoji: '🤍',
+                    desc: '✨ 你是【白猫】——高冷小仙女\n\n你气质干净，不爱凑热闹，喜欢安静的小世界～\n在别人眼里你优雅又高冷，话不多但很有质感，可远观不可亵玩，自带仙气滤镜！'
+                },
+                '三花猫': {
+                    emoji: '🎨',
+                    desc: '✨ 你是【三花猫】——敏感小天使\n\n你心思细腻、共情力超强，很容易察觉到别人的情绪～\n在别人眼里你温柔又敏感，有点缺安全感，需要被小心翼翼地呵护，是很珍贵的小猫咪！'
+                },
+                '橘猫': {
+                    emoji: '🧡',
+                    desc: '✨ 你是【橘猫】——付出型小可爱\n\n你心软又善良，对身边的人超级好，愿意全心全意付出～\n在别人眼里你憨厚可爱、毫无心机，和你在一起永远很安心，是大家的小太阳！'
+                },
+                '奶牛猫': {
+                    emoji: '🤪',
+                    desc: '✨ 你是【奶牛猫】——猫界傻乎乎\n\n你脑洞超大、可可爱爱没有脑袋，经常做些傻乎乎的事～\n在别人眼里你是快乐源泉，搞笑又真诚，和你在一起永远不会无聊，开心果本果！'
+                }
+            };
+
+            document.getElementById('cat-emoji').innerText = results[type].emoji;
+            document.getElementById('result-title').innerText = `你是：${type}`;
+            document.getElementById('result-desc').innerText = results[type].desc;
+            document.getElementById('result-modal').style.display = 'flex';
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('result-modal').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
